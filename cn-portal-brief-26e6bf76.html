@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>球探 · 数据查询与对照参考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f9fb;
+            line-height: 1.6;
+            color: #1c2e36;
+            padding: 20px 16px 40px;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(145deg, #e3f2f5 0%, #c8e6e9 100%);
+            padding: 3rem 2rem 2.8rem;
+            border-radius: 32px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 24px -12px rgba(0, 88, 88, 0.18);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #004d4d;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero h1 span {
+            background: #00897b;
+            color: white;
+            padding: 0 10px 2px;
+            border-radius: 40px;
+            font-size: 1.8rem;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #1f4f4f;
+            max-width: 720px;
+            margin: 0.8rem auto 0;
+            font-weight: 450;
+        }
+
+        /* section标题 */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #00695c;
+            margin: 2rem 0 1.2rem;
+            padding-left: 0.5rem;
+            border-left: 6px solid #00897b;
+            line-height: 1.3;
+        }
+
+        /* 优势网格卡片 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.6rem 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 80, 80, 0.06);
+            border: 1px solid #d2e9ed;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(0, 120, 110, 0.14);
+            border-color: #80cbc4;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            color: #00695c;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .card h3::before {
+            content: "▹";
+            color: #00897b;
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2b4a4a;
+        }
+
+        /* 说明区 */
+        .explain-block {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            margin: 1.8rem 0 2.2rem;
+            border: 1px solid #cde3e7;
+            box-shadow: 0 6px 16px -8px rgba(0, 90, 80, 0.08);
+        }
+
+        .explain-block p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #1d3b3b;
+        }
+
+        .explain-block strong {
+            color: #00796b;
+        }
+
+        .inline-link {
+            color: #00796b;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #b2dfdb;
+            transition: border-color 0.25s;
+        }
+
+        .inline-link:hover {
+            border-bottom-color: #00796b;
+        }
+
+        /* FAQ摘要 */
+        .faq-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 2rem 0 2.2rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.4rem;
+            border-left: 5px solid #4db6ac;
+            box-shadow: 0 2px 10px rgba(0, 80, 70, 0.04);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #004d40;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-answer {
+            font-size: 0.95rem;
+            color: #2f5252;
+        }
+
+        /* 底部链接 */
+        .footer-links {
+            border-top: 2px solid #b2dfdb;
+            padding-top: 2rem;
+            margin-top: 1.6rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #2e5b5b;
+        }
+
+        .footer-links a {
+            color: #00796b;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 6px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #4b7a7a;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero h1 span {
+                font-size: 1.5rem;
+                padding: 0 8px;
+            }
+            .hero p {
+                font-size: 0.95rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .grid-cards {
+                grid-template-columns: 1fr;
+            }
+            .explain-block {
+                padding: 1.4rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Hero 区 -->
+    <div class="hero">
+        <h1><span>球探</span> · 日常查询与对照</h1>
+        <p>面向需要快速检索、比对数据与延伸阅读的用户，提供简洁克制的信息入口。</p>
+    </div>
+
+    <!-- 优势区：网格卡片 -->
+    <h2 class="section-title">为什么选择这种查询方式</h2>
+    <div class="grid-cards">
+        <div class="card">
+            <h3>一键对照</h3>
+            <p>支持多列数据同时对比，减少反复切换页面的耗时；字段结构清晰，便于横向分析。</p>
+        </div>
+        <div class="card">
+            <h3>聚焦核心字段</h3>
+            <p>页面精简了冗余信息，只保留关键指标，让你在阅读时不被无关内容干扰。</p>
+        </div>
+        <div class="card">
+            <h3>快速定位</h3>
+            <p>通过筛选与分类标签，可以在大量条目中迅速找到目标对象，提升搜索效率。</p>
+        </div>
+        <div class="card">
+            <h3>延伸阅读入口</h3>
+            <p>每条记录都关联可展开的参考链接，方便进一步了解背景或相关动态。</p>
+        </div>
+    </div>
+
+    <!-- 说明区：从日常查询、对照和延伸阅读角度展开 -->
+    <div class="explain-block">
+        <p><strong>日常查询场景</strong> —— 无论是关注近期表现、历史记录还是排行变动，<a href="https://cn-portal-qiutan.com" class="inline-link">球探</a> 都提供统一的数据面板。你不需要多次跳转，在单一页面即可完成大部分信息检索。对于需要频繁核对数字的使用者，这种聚合方式能够有效减少重复劳动。</p>
+        <p><strong>对照参考价值</strong> —— 当面对多个相似条目时，并列对比往往比单独查看更能发现细微差异。平台支持自定义对照组，将关注的条目放置在同一视窗内，便于从数值、趋势、标签等维度做横向比较。这种设计特别适合需要做抉择或评估的场景。</p>
+        <p><strong>延伸阅读习惯</strong> —— 每一条数据背后都可能关联更深层的分析或新闻。系统在详情区域预留了延展链接，可以直接跳转至相关专题或上下文页面。如果你希望保持连续阅读，可以直接停留在当前页，利用摘要栏获取线索，再决定是否深入。</p>
+    </div>
+
+    <!-- FAQ 摘要（4条） -->
+    <h2 class="section-title">常见疑问摘要</h2>
+    <div class="faq-summary">
+        <div class="faq-item">
+            <div class="faq-question">数据更新频率是怎样的？</div>
+            <div class="faq-answer">常规信息每日同步，重要变动会在2小时内刷新。页面顶部会标注最近更新时间。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">可以同时对比多少个条目？</div>
+            <div class="faq-answer">对照区最多容纳8个条目，超过时可分组保存，随时切换对比组。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">延伸阅读的链接是否可靠？</div>
+            <div class="faq-answer">所有外链均经过初始筛选，以稳定信源为主；你也可以自行核对链接指向。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">移动端查看是否有功能缩减？</div>
+            <div class="faq-answer">核心查询与对照在手机上均可完整使用，部分筛选面板会折叠为抽屉式，不影响操作。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接 -->
+    <div class="footer-links">
+        <p>如需进一步了解数据维度与对照逻辑，可前往 <a href="https://cn-portal-qiutan.com">球探</a> 浏览完整页面。</p>
+        <p class="footer-note">提供信息查询与参考，不构成任何承诺或决策依据。</p>
+    </div>
+
+</div>
+</body>
+</html>
